@@ -13,3 +13,13 @@ def run_game():
         score = play_level("hard", 1, 500, 3, 20)
 
     return difficulty, score
+
+def get_top_players(all_scores, difficulty, limit=5):
+    leaderboard = []
+
+    for player, scores in all_scores.items():
+        if difficulty in scores:
+            leaderboard.append((player, scores[difficulty]))
+
+    leaderboard.sort(key=lambda x: x[1], reverse=True)
+    return leaderboard[:limit]

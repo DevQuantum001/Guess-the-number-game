@@ -1,0 +1,12 @@
+{
+    "yajat": {
+        "medium": 50,
+        "hard": 40,
+        "easy": 85
+    },
+    "anika": {
+        "medium": 50,
+        "easy": 80,
+        "hard": 40
+    }
+}

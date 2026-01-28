@@ -16,9 +16,9 @@ def play_level(name, min_num, max_num, max_attempts, score_penalty):
                 print(f"🎉 Correct! You guessed it in {attempts} attempts.")
                 break
             elif abs(guess - secret) <= 2:
-                print("🔥 Very close!")
+                print("🔥 You're on fire! Just barely high!" if guess > secret else "🔥 You're on fire! Just barely low!")
             elif abs(guess - secret) < 10:
-                print("🔥 Warm!")
+                print("Smoking HOT! You're very close.")
             elif guess > secret:
                 print("Too high!")
             else:

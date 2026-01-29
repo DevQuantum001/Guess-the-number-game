@@ -17,9 +17,10 @@ def run_game():
 def get_top_players(all_scores, difficulty, limit=5):
     leaderboard = []
 
-    for player, scores in all_scores.items():
-        if difficulty in scores:
-            leaderboard.append((player, scores[difficulty]))
+    for player, data in all_scores.items():
+        score = data["scores"].get(difficulty)
+        if score is not None:
+            leaderboard.append((player, score))
 
     leaderboard.sort(key=lambda x: x[1], reverse=True)
     return leaderboard[:limit]

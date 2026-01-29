@@ -12,6 +12,7 @@ def load_scores():
         except json.JSONDecodeError:
             return {}
 
-def save_scores(scores):
+def save_scores(all_scores):
     with open(FILE_PATH, "w") as f:
-        json.dump(scores, f, indent=4)
+        json.dump(all_scores, f, indent=4)
+    print("Scores saved successfully.")

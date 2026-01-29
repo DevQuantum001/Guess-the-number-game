@@ -1,12 +1,35 @@
 {
     "yajat": {
-        "medium": 50,
-        "hard": 40,
-        "easy": 85
+        "stats": {
+            "games_played": 0,
+            "last_played": null
+        },
+        "scores": {
+            "medium": 50,
+            "hard": 40,
+            "easy": 85
+        }
     },
     "anika": {
-        "medium": 50,
-        "easy": 90,
-        "hard": 40
+        "stats": {
+            "games_played": 10,
+            "last_played": "2026-01-29 12:48:49"
+        },
+        "scores": {
+            "medium": 90,
+            "easy": 95,
+            "hard": 40
+        }
+    },
+    "kumkum": {
+        "stats": {
+            "games_played": 3,
+            "last_played": "2026-01-29 12:52:46"
+        },
+        "scores": {
+            "easy": 90,
+            "medium": 50,
+            "hard": 40
+        }
     }
 }

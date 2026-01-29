@@ -1,3 +1,4 @@
+from datetime import datetime
 from src.game import run_game
 from src.storage import load_scores, save_scores
 from src.game import get_top_players
@@ -17,17 +18,38 @@ def main():
     while not player:
         player = input("Name cannot be empty. Enter again: ").strip().lower()
 
+    for old_player, data in all_scores.items():
+        if "stats" not in data:
+            all_scores[old_player] = {
+                "stats": {
+                    "games_played": 0,
+                    "last_played": None
+                },
+                "scores": data
+            }
     if player not in all_scores:
-        all_scores[player] = {}
-
+        all_scores[player] = {
+            "stats": {
+                "games_played": 0,
+                "last_played": None
+            },
+            "scores": {
+                "easy": 0,
+                "medium": 0,
+                "hard": 0
+            }
+        }
     replay = "yes"
     while replay == "yes":
         level, score = run_game()
+        all_scores[player]["stats"]["games_played"] += 1
+        all_scores[player]["stats"]["last_played"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-        prev_best = all_scores[player].get(level, 0)
+        prev_best = all_scores[player]["scores"].get(level, 0)
         if score > prev_best:
-            all_scores[player][level] = score
+            all_scores[player]["scores"][level] = score
             print("🏆 New personal best!")
+
         else:
             print(f"Best remains: {prev_best}")
 
@@ -35,8 +57,12 @@ def main():
         replay = input("Play again? (yes/no): ").strip().lower()
 
     print("\n📊 YOUR BEST SCORES:")
-    for lvl, sc in all_scores[player].items():
+    for lvl, sc in all_scores[player]["scores"].items():
         print(f"{lvl.capitalize()}: {sc}")
+    stats = all_scores[player]["stats"]
+    print("\n📊 YOUR STATS:")
+    print(f"Games Played: {stats['games_played']}")
+    print(f"Last Played: {stats['last_played']}")
 
     if ask_yes_no("\nDo you want to view the leaderboard? (yes/no): "):
         print("\n🏆 GLOBAL LEADERBOARD 🏆")

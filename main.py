@@ -18,15 +18,6 @@ def main():
     while not player:
         player = input("Name cannot be empty. Enter again: ").strip().lower()
 
-    for old_player, data in all_scores.items():
-        if "stats" not in data:
-            all_scores[old_player] = {
-                "stats": {
-                    "games_played": 0,
-                    "last_played": None
-                },
-                "scores": data
-            }
     if player not in all_scores:
         all_scores[player] = {
             "stats": {

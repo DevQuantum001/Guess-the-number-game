@@ -1,11 +1,11 @@
 {
     "yajat": {
         "stats": {
-            "games_played": 0,
-            "last_played": null
+            "games_played": 3,
+            "last_played": "2026-02-01 21:07:43"
         },
         "scores": {
-            "medium": 50,
+            "medium": 70,
             "hard": 40,
             "easy": 85
         }
